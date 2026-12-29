@@ -1,11 +1,81 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6d1020">
+<title>Web Harmonium Online Free – Play Harmonium in Browser | SebWebHarmonium</title>
+<meta name="description" content="Play free web harmonium online in your browser — no download, no app. SebWebHarmonium is a virtual harmonium keyboard with Sa Re Ga Ma sargam keys, Sa–Pa drone, transpose, reverb and MIDI support for bhajan, riyaz and practice on phone or computer.">
+<meta name="keywords" content="web harmonium, online harmonium, harmonium online, play harmonium online, free harmonium, virtual harmonium, harmonium keyboard, harmonium app, sebwebharmonium, sargam harmonium, bhajan harmonium, harmonium riyaz">
+<meta name="author" content="Seban Soreng">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://sorengsebean825.github.io/sebwebharmonium/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SebWebHarmonium">
+<meta property="og:title" content="Web Harmonium Online Free – Play Harmonium in Browser">
+<meta property="og:description" content="Free online harmonium in your browser. Play with touch, computer keyboard or MIDI keyboard — sargam keys, drone, transpose and reverb, no download needed.">
+<meta property="og:url" content="https://sorengsebean825.github.io/sebwebharmonium/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Web Harmonium Online Free – SebWebHarmonium">
+<meta name="twitter:description" content="Play harmonium online free in your browser — touch, keyboard or MIDI. Sa Re Ga Ma keys, drone, transpose and reverb.">
 <link rel="icon" href="data:,">
-<title>SebWebHarmonium</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SebWebHarmonium – Web Harmonium Online",
+      "alternateName": ["Web Harmonium", "Online Harmonium", "Virtual Harmonium"],
+      "url": "https://sorengsebean825.github.io/sebwebharmonium/",
+      "description": "Free web harmonium to play online in the browser with touch, computer keyboard or MIDI keyboard. Sargam-labelled keys, Sa-Pa drone, transpose, octave, reeds, reverb, equaliser and sampler.",
+      "applicationCategory": "MusicApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and Web Audio",
+      "inLanguage": ["en-IN", "hi"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "author": { "@type": "Person", "name": "Seban Soreng" },
+      "featureList": [
+        "Play harmonium online free, no download",
+        "Sa Re Ga Ma Pa Dha Ni sargam keys",
+        "Touch, computer keyboard and MIDI keyboard support",
+        "Sa-Pa drone for riyaz",
+        "Transpose, octave and additional reeds",
+        "Reverb, equaliser, attack and release controls",
+        "Load your own harmonium samples"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I play harmonium online for free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open SebWebHarmonium in any browser, press Harmonium Shuru Karo, and play the keys with touch, mouse, computer keyboard or a MIDI keyboard. It is a free web harmonium — no app download or sign-up is needed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play this web harmonium on my phone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The online harmonium keyboard works with touch on Android and iPhone, and you can slide your finger across the keys for glissando." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the online harmonium support a MIDI keyboard?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Connect a MIDI keyboard, press MIDI Connect Karo in Chrome or Edge, and play the web harmonium with real keys, including velocity." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the scale (Sa) for bhajan or singing practice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Transpose control to move Sa to any scale, and switch on the Sa-Pa drone for riyaz and singing practice." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -201,6 +271,27 @@
   details code{ background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
   input[type="file"]{ max-width:100%; font:500 .92rem "Hind",sans-serif; color:var(--ink); padding:6px 0; }
 
+  /* ---------- About / FAQ (search content) ---------- */
+  .seo{
+    margin-top:20px; background:linear-gradient(180deg, var(--panel), var(--panel2));
+    border:1px solid var(--line); border-radius:16px; padding:22px 24px 14px;
+    box-shadow:0 8px 22px rgba(74,36,16,.12);
+  }
+  .seo h2{
+    font-family:"Marcellus",Georgia,serif; font-weight:400; font-size:1.55rem;
+    margin:0 0 8px; color:var(--maroon2); text-wrap:balance;
+  }
+  .seo h3{
+    font-family:"Marcellus",Georgia,serif; font-weight:400; font-size:1.18rem;
+    margin:20px 0 6px; color:var(--maroon2);
+  }
+  @media (prefers-color-scheme: dark){ .seo h2, .seo h3{ color:var(--gold2); } }
+  .seo p{ margin:0 0 10px; line-height:1.65; }
+  .seo ul{ margin:0 0 10px; padding-left:20px; line-height:1.65; }
+  .seo details{ border-top:1px solid var(--line); margin-top:0; padding:4px 0; }
+  .seo details p{ color:var(--muted); margin:2px 0 10px; }
+  @media (max-width:560px){ .seo{ padding:18px 16px 10px; } }
+
   footer{ text-align:center; color:var(--muted); margin-top:28px; font-size:.93rem; }
   footer .sargam-line{ font-family:"Marcellus",Georgia,serif; font-size:1.05rem; color:var(--maroon2); letter-spacing:.14em; }
   @media (prefers-color-scheme: dark){ footer .sargam-line{ color:var(--gold2); } }
@@ -225,7 +316,7 @@
   <header>
     <p class="om" aria-hidden="true">॥ ॐ ॥</p>
     <h1><span class="seb">Seb</span>WebHarmonium</h1>
-    <p class="tagline">Apna harmonium, browser me hi. Keys dabao, dhun bajao — phone, computer keyboard ya MIDI keyboard, teeno se chalega.</p>
+    <p class="tagline">Free <strong>web harmonium online</strong> — apna harmonium, browser me hi, bina download. Keys dabao, dhun bajao — phone, computer keyboard ya MIDI keyboard, teeno se chalega.</p>
     <div class="head-row">
       <button class="start-btn" id="startBtn" type="button">▶&ensp;Harmonium Shuru Karo</button>
       <span class="status-pill" id="soundStatus">Sound ke liye shuru karo ya koi key dabao</span>
@@ -361,9 +452,48 @@
 
   </div>
 
+  <!-- About this web harmonium -->
+  <section class="seo" aria-labelledby="h-about">
+    <h2 id="h-about">Web Harmonium Online — Play Harmonium Free in Your Browser</h2>
+    <p><strong>SebWebHarmonium</strong> ek free <strong>web harmonium</strong> hai jisse aap bina koi app download kiye, seedha browser me <strong>harmonium online</strong> baja sakte hain. Ye virtual harmonium keyboard bhajan, kirtan, ghazal aur roz ke riyaz ke liye banaya gaya hai — phone par ungli se, computer par keyboard se, ya asli MIDI keyboard jodkar.</p>
+    <p>Har key par <strong>Sa Re Ga Ma Pa Dha Ni</strong> sargam likha hai, isliye sur pehchanna aur seekhna asaan hai. Upar <em>Harmonium Shuru Karo</em> dabao aur bajana shuru karo — koi sign-up nahi, koi download nahi.</p>
+
+    <h3>Online harmonium ke features</h3>
+    <ul>
+      <li><strong>Free harmonium keyboard</strong> — 3 saptak (octaves) tak ki keys, touch aur mouse dono se, ungli ghumakar glissando bhi.</li>
+      <li><strong>Computer keyboard se bajao</strong> — Z S X D C wali patti aur Q 2 W 3 E wali patti, bilkul asli harmonium jaise.</li>
+      <li><strong>MIDI keyboard support</strong> — apna MIDI keyboard jodo aur velocity ke saath bajao (Chrome/Edge).</li>
+      <li><strong>Sa–Pa drone</strong> — gaane aur riyaz ke liye tanpura jaisa saath.</li>
+      <li><strong>Transpose</strong> — Sa ko kisi bhi scale par rakho, apni awaaz ke hisaab se.</li>
+      <li><strong>Reeds, reverb aur equaliser</strong> — awaaz ko bhari, goonjdaar ya apne mann jaisa banao.</li>
+      <li><strong>Sampler</strong> — apne khud ke harmonium samples load karke bajao.</li>
+    </ul>
+
+    <h3>Harmonium online kaise bajayen?</h3>
+    <p>Page kholo, <em>Harmonium Shuru Karo</em> dabao, phir keys dabakar dhun bajao. Phone par do ungliyon se ek saath kai sur (chords) bhi baj sakte hain. Gaane ke saath bajana hai to pehle Transpose se apna Sa set karo, Sa–Pa drone chalu karo, aur riyaz shuru karo.</p>
+
+    <h3>Aksar poochhe jaane wale sawaal</h3>
+    <details>
+      <summary>Kya ye web harmonium bilkul free hai?</summary>
+      <p>Haan, SebWebHarmonium bilkul free hai. Koi app download, sign-up ya payment nahi chahiye — bas browser me page kholo aur harmonium online bajao.</p>
+    </details>
+    <details>
+      <summary>Kya main phone par harmonium baja sakta hoon?</summary>
+      <p>Haan, ye online harmonium Android aur iPhone dono par touch se chalta hai. Keys par ungli ghumane se glissando bhi hota hai.</p>
+    </details>
+    <details>
+      <summary>Kya MIDI keyboard jud sakta hai?</summary>
+      <p>Haan. MIDI keyboard computer se jodo, Chrome ya Edge me <em>MIDI Connect Karo</em> dabao, aur asli keys se web harmonium bajao.</p>
+    </details>
+    <details>
+      <summary>Bhajan ke liye scale (Sa) kaise badlun?</summary>
+      <p>Transpose wale + / − button se Sa ko apni awaaz ke scale par le jao. Sa–Pa drone chalu karne se gaane me sur pakadne me madad milegi.</p>
+    </details>
+  </section>
+
   <footer>
     <p class="sargam-line">SA &nbsp;RE &nbsp;GA &nbsp;MA &nbsp;PA &nbsp;DHA &nbsp;NI &nbsp;SA</p>
-    <p>SebWebHarmonium — riyaz ke liye, kahin bhi, kabhi bhi.</p>
+    <p>SebWebHarmonium — free web harmonium online, riyaz ke liye, kahin bhi, kabhi bhi.</p>
   </footer>
 </div>
 
