@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SebWebHarmonium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f3e7d3; --bg2:#ecd9b8; --panel:#fff8ec; --panel2:#f7ead2;
+    --ink:#2b1408; --muted:#7a5a3a; --line:#d9bd8f;
+    --maroon:#6d1020; --maroon2:#8c1d2f; --gold:#c9922e; --gold2:#e8b84b;
+    --wood:#4a2410; --wood2:#653314;
+    --ivory:#fffdf4; --ivory2:#f1e6cd; --ebony:#1d120b; --ebony2:#3a2415;
+    --active:#e8b84b; --shadow:0 18px 45px rgba(74,36,16,.28);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#180c06; --bg2:#241106; --panel:#2a170b; --panel2:#341d0e;
+      --ink:#f7ead2; --muted:#c8a678; --line:#5a3a1e;
+      --maroon:#7d1626; --maroon2:#a32438; --gold:#d9a441; --gold2:#f0c35c;
+      --wood:#2e1608; --wood2:#45220d;
+      --ivory:#fff8e8; --ivory2:#e9d9b8; --ebony:#120a05; --ebony2:#2c1a0e;
+      --active:#f0c35c; --shadow:0 18px 45px rgba(0,0,0,.55);
+      color-scheme: dark;
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Hind", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--gold) 26%, transparent), transparent 65%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    min-height:100vh;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 14px 42px; }
+
+  /* ---------- Header ---------- */
+  header{
+    margin:0 -14px; padding:26px 22px 22px; text-align:center; color:#fff3d6;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 26px),
+      linear-gradient(160deg, var(--maroon2), var(--maroon) 55%, #450a14);
+    border-bottom:4px solid var(--gold);
+    box-shadow:0 10px 30px rgba(69,10,20,.35);
+  }
+  .om{ font-size:1.15rem; color:var(--gold2); letter-spacing:.35em; margin:0 0 2px; }
+  h1{
+    font-family:"Marcellus", Georgia, serif; font-weight:400;
+    font-size:clamp(2rem, 6vw, 3.4rem); line-height:1.05; margin:0;
+    letter-spacing:.01em; text-wrap:balance;
+  }
+  h1 .seb{ color:var(--gold2); }
+  .tagline{ margin:8px auto 0; max-width:640px; color:#f3d9a4; font-size:1.02rem; }
+  .head-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; margin-top:16px; }
+  .start-btn{
+    appearance:none; border:2px solid var(--gold2); cursor:pointer;
+    background:linear-gradient(180deg, var(--gold2), var(--gold)); color:#3a1c04;
+    font:700 1rem "Hind",sans-serif; padding:10px 22px; border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+  .start-btn:active{ transform:translateY(1px); }
+  .start-btn.ready{ background:transparent; color:var(--gold2); }
+  .status-pill{
+    border:1px solid rgba(232,184,75,.6); color:#ffe9b8; border-radius:999px;
+    padding:7px 14px; font-size:.92rem; background:rgba(0,0,0,.22);
+  }
+
+  /* ---------- Harmonium cabinet + keyboard ---------- */
+  .cabinet{
+    margin-top:22px; border-radius:18px; padding:14px 14px 16px;
+    background:
+      repeating-linear-gradient(93deg, rgba(255,220,160,.05) 0 3px, transparent 3px 18px),
+      linear-gradient(180deg, var(--wood2), var(--wood));
+    border:1px solid color-mix(in srgb, var(--gold) 55%, var(--wood));
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,220,160,.35);
+  }
+  .cabinet-top{
+    display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
+    color:#f3d9a4; padding:2px 4px 12px;
+  }
+  .now-playing{ font-family:"Marcellus",Georgia,serif; font-size:clamp(1.25rem,3.4vw,1.8rem); color:#ffe9b8; min-height:1.3em; }
+  .now-playing small{ font-family:"Hind",sans-serif; font-size:.85rem; color:#d9b678; margin-left:8px; }
+  .drone-btn{
+    appearance:none; cursor:pointer; border:1.5px solid var(--gold); border-radius:999px;
+    background:rgba(0,0,0,.28); color:#ffe9b8; font:600 .95rem "Hind",sans-serif; padding:8px 18px;
+  }
+  .drone-btn[aria-pressed="true"]{ background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#3a1c04; }
+
+  .keyboard{
+    position:relative; display:flex; height:250px; border-radius:8px; overflow:hidden;
+    background:var(--ebony); border:2px solid #160b04; touch-action:none; user-select:none; -webkit-user-select:none;
+    box-shadow:inset 0 6px 14px rgba(0,0,0,.55);
+  }
+  .key{ appearance:none; border:0; margin:0; padding:0; cursor:pointer; font-family:"Hind",sans-serif; -webkit-tap-highlight-color:transparent; }
+  .key.white{
+    position:relative; flex:1 1 0; min-width:0; height:100%;
+    background:linear-gradient(180deg, var(--ivory) 78%, var(--ivory2));
+    border-right:1px solid #c9b489; border-radius:0 0 6px 6px;
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+    padding-bottom:10px; color:#5a3a1e;
+  }
+  .key.white:last-child{ border-right:0; }
+  .key.white .sargam{ font-weight:700; font-size:1rem; line-height:1.1; }
+  .key.white .note{ font-size:.72rem; color:#9a7a4e; font-weight:600; }
+  .key.white .ckey{
+    margin-top:5px; font-size:.68rem; font-weight:700; text-transform:uppercase;
+    border:1px solid #d9bd8f; border-bottom-width:2px; border-radius:4px; padding:0 5px; color:#8a683c; background:#fff8ec;
+  }
+  .key.black{
+    position:absolute; top:0; height:60%; z-index:2;
+    background:linear-gradient(180deg, var(--ebony2), var(--ebony) 82%);
+    border:1px solid #000; border-top:0; border-radius:0 0 6px 6px;
+    box-shadow:0 7px 10px rgba(0,0,0,.5), inset 0 -6px 8px rgba(255,220,160,.14);
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+    padding-bottom:8px; color:#e8cf9a;
+  }
+  .key.black .sargam{ font-size:.72rem; font-weight:700; line-height:1.05; }
+  .key.black .ckey{ font-size:.62rem; font-weight:700; text-transform:uppercase; color:#b8935a; margin-top:3px; }
+  .key.white.playing{ background:linear-gradient(180deg, #ffe9b8, var(--active)); }
+  .key.black.playing{ background:linear-gradient(180deg, var(--gold2), var(--gold)); color:#3a1c04; }
+  .key:focus-visible{ outline:3px solid var(--gold2); outline-offset:-3px; z-index:3; }
+  .keys-hint{ color:#d9b678; text-align:center; margin:11px 4px 0; font-size:.92rem; }
+  .keys-hint b{ color:#ffe9b8; }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    margin-top:20px; display:grid; gap:14px;
+    grid-template-columns:repeat(auto-fit, minmax(205px, 1fr));
+  }
+  .panel{
+    background:linear-gradient(180deg, var(--panel), var(--panel2));
+    border:1px solid var(--line); border-radius:16px; padding:16px 18px 18px;
+    box-shadow:0 8px 22px rgba(74,36,16,.12);
+  }
+  .panel h2{
+    font-family:"Marcellus",Georgia,serif; font-weight:400; font-size:1.22rem;
+    margin:0 0 4px; color:var(--maroon2);
+  }
+  @media (prefers-color-scheme: dark){ .panel h2{ color:var(--gold2); } }
+  .panel .sub{ margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+  .panel.wide{ grid-column:span 2; }
+  @media (max-width:560px){ .panel.wide{ grid-column:span 1; } }
+
+  .slider-row{ margin:12px 0; }
+  .slider-row label{ display:flex; justify-content:space-between; font-weight:600; font-size:.95rem; margin-bottom:4px; }
+  .slider-row output{ color:var(--maroon2); font-weight:700; font-variant-numeric:tabular-nums; }
+  @media (prefers-color-scheme: dark){ .slider-row output{ color:var(--gold2); } }
+  input[type="range"]{ width:100%; accent-color:var(--maroon2); height:36px; margin:0; cursor:pointer; }
+
+  .stepper{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px; }
+  .step-btn{
+    appearance:none; cursor:pointer; width:52px; height:52px; border-radius:50%;
+    border:2px solid var(--gold); background:radial-gradient(circle at 35% 30%, var(--panel), var(--panel2));
+    color:var(--maroon2); font-size:1.5rem; font-weight:700; line-height:1;
+    box-shadow:0 4px 10px rgba(74,36,16,.2), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .step-btn:active{ transform:translateY(1px); }
+  .step-val{ text-align:center; }
+  .step-val .big{ font-family:"Marcellus",Georgia,serif; font-size:2.1rem; line-height:1; display:block; }
+  .step-val .cap{ color:var(--muted); font-size:.85rem; font-weight:600; }
+  .reset-link{
+    appearance:none; background:none; border:0; cursor:pointer; color:var(--maroon2);
+    font:600 .9rem "Hind",sans-serif; text-decoration:underline; padding:6px 10px; min-height:36px;
+  }
+  @media (prefers-color-scheme: dark){ .reset-link, .step-btn{ color:var(--gold2); } }
+  .center{ text-align:center; }
+
+  .midi-status{ font-weight:600; margin:6px 0 2px; }
+  .midi-last{ color:var(--muted); font-size:.92rem; margin:0 0 12px; min-height:1.4em; }
+  .gold-btn{
+    appearance:none; cursor:pointer; border:2px solid var(--gold); border-radius:999px;
+    background:linear-gradient(180deg, var(--gold2), var(--gold)); color:#3a1c04;
+    font:700 .98rem "Hind",sans-serif; padding:9px 20px; box-shadow:0 5px 14px rgba(74,36,16,.25);
+  }
+  .ghost-btn{
+    appearance:none; cursor:pointer; border:1.5px solid var(--line); border-radius:999px;
+    background:transparent; color:var(--ink); font:600 .95rem "Hind",sans-serif; padding:9px 18px;
+  }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+
+  textarea{
+    width:100%; min-height:92px; resize:vertical; border-radius:10px; padding:10px 12px;
+    border:1px solid var(--line); background:var(--panel); color:var(--ink);
+    font:400 .92rem ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sampler-status{ font-weight:600; margin:10px 0 0; }
+  details{ margin-top:12px; }
+  summary{ cursor:pointer; font-weight:700; color:var(--maroon2); padding:6px 0; }
+  @media (prefers-color-scheme: dark){ summary{ color:var(--gold2); } }
+  details ul{ margin:6px 0 4px; padding-left:20px; color:var(--muted); font-size:.93rem; }
+  details code{ background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+  input[type="file"]{ max-width:100%; font:500 .92rem "Hind",sans-serif; color:var(--ink); padding:6px 0; }
+
+  footer{ text-align:center; color:var(--muted); margin-top:28px; font-size:.93rem; }
+  footer .sargam-line{ font-family:"Marcellus",Georgia,serif; font-size:1.05rem; color:var(--maroon2); letter-spacing:.14em; }
+  @media (prefers-color-scheme: dark){ footer .sargam-line{ color:var(--gold2); } }
+
+  @media (max-width:760px){
+    .keyboard{ height:215px; }
+    .key.oct3{ display:none; }
+    .key.white .ckey, .key.black .ckey{ display:none; }
+    .key.white .sargam{ font-size:.92rem; }
+    .key.black .sargam{ font-size:.56rem; letter-spacing:-.02em; }
+    .keys-hint .desktop-only{ display:none; }
+    .cabinet{ padding:10px 8px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="om" aria-hidden="true">॥ ॐ ॥</p>
+    <h1><span class="seb">Seb</span>WebHarmonium</h1>
+    <p class="tagline">Apna harmonium, browser me hi. Keys dabao, dhun bajao — phone, computer keyboard ya MIDI keyboard, teeno se chalega.</p>
+    <div class="head-row">
+      <button class="start-btn" id="startBtn" type="button">▶&ensp;Harmonium Shuru Karo</button>
+      <span class="status-pill" id="soundStatus">Sound ke liye shuru karo ya koi key dabao</span>
+    </div>
+  </header>
+
+  <!-- Keyboard -->
+  <section class="cabinet" aria-label="Harmonium keyboard">
+    <div class="cabinet-top">
+      <div class="now-playing" id="nowPlaying">Sa Re Ga Ma Pa Dha Ni Sa<small>bajana shuru karo</small></div>
+      <button class="drone-btn" id="droneBtn" type="button" aria-pressed="false">Sa–Pa Drone: Band</button>
+    </div>
+    <div class="keyboard" id="keyboard" role="group" aria-label="Harmonium ki keys"></div>
+    <p class="keys-hint">
+      <span class="desktop-only">Computer keyboard: neeche wali patti <b>Z S X D C V G B H N J M</b> aur upar wali <b>Q 2 W 3 E R 5 T 6 Y 7 U</b> · Octave: <b>[ ]</b> · </span>Ungli ghumakar glissando bhi hoga.
+    </p>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls">
+
+    <section class="panel" aria-labelledby="h-volume">
+      <h2 id="h-volume">Volume</h2>
+      <p class="sub">Awaaz kitni tez ho</p>
+      <div class="slider-row">
+        <label for="volume">Volume <output id="volumeOut">80</output></label>
+        <input type="range" id="volume" min="0" max="100" value="80">
+      </div>
+      <div class="slider-row">
+        <label for="reverb">Reverb <output id="reverbOut">25</output></label>
+        <input type="range" id="reverb" min="0" max="100" value="25">
+      </div>
+      <p class="sub" style="margin:4px 0 0">Reverb se awaaz me mandir-hall jaisi goonj aayegi.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-transpose">
+      <h2 id="h-transpose">Transpose — <span id="transposeNote">C</span></h2>
+      <p class="sub">Sa kis sur par rakhen</p>
+      <div class="stepper">
+        <button class="step-btn" id="transposeDown" type="button" aria-label="Transpose ek sur neeche">−</button>
+        <div class="step-val"><span class="big" id="transposeVal">0</span><span class="cap">semitone</span></div>
+        <button class="step-btn" id="transposeUp" type="button" aria-label="Transpose ek sur upar">+</button>
+      </div>
+      <div class="center"><button class="reset-link" id="transposeReset" type="button">C par wapas lao</button></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-octave">
+      <h2 id="h-octave">Current Octave</h2>
+      <p class="sub">Keyboard kis saptak se shuru ho</p>
+      <div class="stepper">
+        <button class="step-btn" id="octaveDown" type="button" aria-label="Octave neeche">−</button>
+        <div class="step-val"><span class="big" id="octaveVal">3</span><span class="cap">saptak</span></div>
+        <button class="step-btn" id="octaveUp" type="button" aria-label="Octave upar">+</button>
+      </div>
+      <div class="center"><button class="reset-link" id="octaveReset" type="button">3 par wapas lao</button></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-reeds">
+      <h2 id="h-reeds">Additional Reeds</h2>
+      <p class="sub">Extra reed sets — awaaz bhari hogi</p>
+      <div class="stepper">
+        <button class="step-btn" id="reedsDown" type="button" aria-label="Reeds kam karo">−</button>
+        <div class="step-val"><span class="big" id="reedsVal">0</span><span class="cap" id="reedsCap">sirf main reed</span></div>
+        <button class="step-btn" id="reedsUp" type="button" aria-label="Reeds badhao">+</button>
+      </div>
+      <p class="sub center" style="margin:8px 0 0">1 = upar wala saptak · 2 = neeche wala bhi</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-tone">
+      <h2 id="h-tone">Tone</h2>
+      <p class="sub">Sur kaise uthe aur kaise ruke</p>
+      <div class="slider-row">
+        <label for="attack">Attack <output id="attackOut">30</output></label>
+        <input type="range" id="attack" min="0" max="100" value="30">
+      </div>
+      <div class="slider-row">
+        <label for="release">Release <output id="releaseOut">35</output></label>
+        <input type="range" id="release" min="0" max="100" value="35">
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-eq">
+      <h2 id="h-eq">Equaliser</h2>
+      <p class="sub">Bass, mid aur treble ghatao-badhao</p>
+      <div class="slider-row">
+        <label for="eqBass">Bass <output id="eqBassOut">0 dB</output></label>
+        <input type="range" id="eqBass" min="-12" max="12" value="0">
+      </div>
+      <div class="slider-row">
+        <label for="eqMid">Mid <output id="eqMidOut">0 dB</output></label>
+        <input type="range" id="eqMid" min="-12" max="12" value="0">
+      </div>
+      <div class="slider-row">
+        <label for="eqTreble">Treble <output id="eqTrebleOut">0 dB</output></label>
+        <input type="range" id="eqTreble" min="-12" max="12" value="0">
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-midi">
+      <h2 id="h-midi">MIDI Keyboard</h2>
+      <p class="sub">Apna MIDI keyboard jodo aur bajao</p>
+      <p class="midi-status" id="midiStatus">MIDI abhi shuru nahi hua.</p>
+      <p class="midi-last" id="midiLast">Abhi koi MIDI message nahi aaya.</p>
+      <button class="gold-btn" id="midiBtn" type="button">MIDI Connect Karo</button>
+    </section>
+
+    <section class="panel wide" aria-labelledby="h-sampler">
+      <h2 id="h-sampler">Sampler</h2>
+      <p class="sub">Apne samples bajao. Har line me ek: <code>URL note [loopStart] [loopEnd]</code></p>
+      <p class="sampler-status" id="samplerStatus">Built-in harmonium sound chal raha hai.</p>
+      <div style="height:10px"></div>
+      <label for="sampleList" style="font-weight:600">Sample list</label>
+      <textarea id="sampleList" spellcheck="false" placeholder="https://example.com/harmonium_D4.wav D4 0.5 3.2"></textarea>
+      <div class="btn-row">
+        <button class="gold-btn" id="loadSamplesBtn" type="button">Samples Load Karo</button>
+        <button class="ghost-btn" id="clearSamplesBtn" type="button">Built-in Sound Wapas</button>
+      </div>
+      <div class="btn-row">
+        <label for="sampleFiles" style="font-weight:600">Ya apni files chuno:</label>
+        <input type="file" id="sampleFiles" accept="audio/*" multiple>
+      </div>
+      <details>
+        <summary>Ye kaise kaam karta hai</summary>
+        <ul>
+          <li><b>note</b> woh pitch hai jo recording bajati hai, jaise <code>D4</code>, <code>C#3</code> ya MIDI number (middle C = C4 = 60). Har key sabse paas wala sample bajati hai, pitch mila kar — isliye range me kai samples ek se zyada natural lagte hain.</li>
+          <li><b>loopStart</b> aur <b>loopEnd</b> (seconds) woh hissa batate hain jo key dabaye rakhne par repeat hota hai. Optional hai; default 0.5s se end tak loop hota hai.</li>
+          <li>Server ko cross-origin requests (CORS) allow karna hoga aur https hona chahiye. GitHub Pages aur zyadatar CDN chalte hain.</li>
+          <li>Chuni hui files ke naam me note hona chahiye, jaise <code>harmonium_D4.wav</code>.</li>
+          <li>Sirf wahi samples use karo jinka tumhe haq hai.</li>
+        </ul>
+      </details>
+    </section>
+
+  </div>
+
+  <footer>
+    <p class="sargam-line">SA &nbsp;RE &nbsp;GA &nbsp;MA &nbsp;PA &nbsp;DHA &nbsp;NI &nbsp;SA</p>
+    <p>SebWebHarmonium — riyaz ke liye, kahin bhi, kabhi bhi.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  var SARGAM = ["Sa","re","Re","ga","Ga","Ma","Ma♯","Pa","dha","Dha","ni","Ni"];
+  var SARGAM_FULL = ["Sa","Komal Re","Re","Komal Ga","Ga","Ma","Tivra Ma","Pa","Komal Dha","Dha","Komal Ni","Ni"];
+  var BLACK = {1:1,3:1,6:1,8:1,10:1};
+
+  var state = {
+    transpose: 0, octave: 3, reeds: 0,
+    volume: 80, reverb: 25, attack: 30, release: 35,
+    bass: 0, mid: 0, treble: 0,
+    droneOn: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var keyboardEl = $("keyboard"), nowPlaying = $("nowPlaying");
+
+  /* ---------------- Audio graph ---------------- */
+  var ctx = null, master, eqBass, eqMid, eqTreble, dryGain, verb, verbGain, comp;
+  var samples = []; // {midi, buffer, loopStart, loopEnd}
+
+  function ensureAudio(){
+    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return ctx; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { $("soundStatus").textContent = "Is browser me Web Audio nahi hai."; return null; }
+    ctx = new AC();
+    master = ctx.createGain();
+    eqBass = ctx.createBiquadFilter(); eqBass.type = "lowshelf"; eqBass.frequency.value = 220;
+    eqMid = ctx.createBiquadFilter(); eqMid.type = "peaking"; eqMid.frequency.value = 1000; eqMid.Q.value = 0.8;
+    eqTreble = ctx.createBiquadFilter(); eqTreble.type = "highshelf"; eqTreble.frequency.value = 3800;
+    comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 6;
+    dryGain = ctx.createGain();
+    verb = ctx.createConvolver(); verb.buffer = makeImpulse(2.4, 2.6);
+    verbGain = ctx.createGain();
+    master.connect(eqBass); eqBass.connect(eqMid); eqMid.connect(eqTreble);
+    eqTreble.connect(dryGain); dryGain.connect(comp);
+    eqTreble.connect(verb); verb.connect(verbGain); verbGain.connect(comp);
+    comp.connect(ctx.destination);
+    applySettings();
+    $("soundStatus").textContent = "Sound ready hai — bajao!";
+    var b = $("startBtn"); b.textContent = "✓  Sound Ready Hai"; b.classList.add("ready");
+    return ctx;
+  }
+  function makeImpulse(seconds, decay){
+    var rate = ctx.sampleRate, len = Math.floor(rate * seconds);
+    var buf = ctx.createBuffer(2, len, rate);
+    for (var ch = 0; ch < 2; ch++){
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++){
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+      }
+    }
+    return buf;
+  }
+  function applySettings(){
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    master.gain.setTargetAtTime(Math.pow(state.volume / 100, 1.4) * 0.9, t, 0.03);
+    verbGain.gain.setTargetAtTime(state.reverb / 100 * 0.85, t, 0.05);
+    dryGain.gain.setTargetAtTime(1 - state.reverb / 100 * 0.25, t, 0.05);
+    eqBass.gain.setTargetAtTime(state.bass, t, 0.03);
+    eqMid.gain.setTargetAtTime(state.mid, t, 0.03);
+    eqTreble.gain.setTargetAtTime(state.treble, t, 0.03);
+  }
+  function attackTime(){ return 0.012 + Math.pow(state.attack / 100, 2) * 0.45; }
+  function releaseTime(){ return 0.06 + Math.pow(state.release / 100, 2) * 1.4; }
+  function midiFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+  /* ---------------- Voices ---------------- */
+  var voices = {}; // physical midi -> voice handle
+  function createVoice(soundingMidi, velocity){
+    var gain = ctx.createGain(); gain.gain.value = 0;
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Math.min(5200, 900 + midiFreq(soundingMidi) * 4.5);
+    filter.Q.value = 0.6;
+    filter.connect(gain); gain.connect(master);
+    var sources = [];
+    var vel = (velocity == null ? 0.9 : velocity);
+
+    if (samples.length){
+      var best = samples[0], bd = 1e9;
+      for (var i = 0; i < samples.length; i++){
+        var d = Math.abs(samples[i].midi - soundingMidi);
+        if (d < bd){ bd = d; best = samples[i]; }
+      }
+      var src = ctx.createBufferSource();
+      src.buffer = best.buffer;
+      src.playbackRate.value = Math.pow(2, (soundingMidi - best.midi) / 12);
+      src.loop = true;
+      src.loopStart = Math.min(best.loopStart, best.buffer.duration - 0.05);
+      src.loopEnd = Math.min(best.loopEnd || best.buffer.duration, best.buffer.duration);
+      if (src.loopEnd <= src.loopStart + 0.03) src.loopEnd = best.buffer.duration;
+      src.connect(filter); src.start(); sources.push(src);
+    } else {
+      var layers = [{semi:0, g:1, det:0}, {semi:0, g:0.45, det:5}];
+      if (state.reeds >= 1) layers.push({semi:12, g:0.38, det:-3});
+      if (state.reeds >= 2) layers.push({semi:-12, g:0.42, det:2});
+      layers.forEach(function(L){
+        var osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+        osc.frequency.value = midiFreq(soundingMidi + L.semi);
+        osc.detune.value = L.det;
+        var og = ctx.createGain(); og.gain.value = L.g * 0.16;
+        // soften the saw with a per-layer lowpass so it reads as reed, not synth buzz
+        var lf = ctx.createBiquadFilter(); lf.type = "lowpass";
+        lf.frequency.value = Math.min(4200, 700 + midiFreq(soundingMidi + L.semi) * 3.2);
+        osc.connect(lf); lf.connect(og); og.connect(filter);
+        osc.start(); sources.push(osc);
+        // gentle bellows wobble
+        var lfo = ctx.createOscillator(); lfo.frequency.value = 4.6;
+        var lfoG = ctx.createGain(); lfoG.gain.value = 1.6;
+        lfo.connect(lfoG); lfoG.connect(osc.detune); lfo.start(); sources.push(lfo);
+      });
+    }
+    var now = ctx.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(vel, now + attackTime());
+    return { gain: gain, sources: sources, filter: filter };
+  }
+  function stopVoice(v){
+    if (!v || v.stopped) return; v.stopped = true;
+    var now = ctx.currentTime, rel = releaseTime();
+    try {
+      v.gain.gain.cancelScheduledValues(now);
+      v.gain.gain.setTargetAtTime(0, now, rel / 3.5);
+    } catch(e){}
+    var srcs = v.sources;
+    setTimeout(function(){
+      srcs.forEach(function(s){ try{ s.stop(); }catch(e){} try{ s.disconnect(); }catch(e){} });
+      try{ v.gain.disconnect(); }catch(e){}
+    }, rel * 1000 + 250);
+  }
+
+  function noteOn(physicalMidi, velocity){
+    if (!ensureAudio()) return;
+    if (voices[physicalMidi]) return;
+    voices[physicalMidi] = createVoice(physicalMidi + state.transpose, velocity);
+    markKey(physicalMidi, true);
+    updateNowPlaying();
+  }
+  function noteOff(physicalMidi){
+    var v = voices[physicalMidi];
+    if (v){ delete voices[physicalMidi]; stopVoice(v); }
+    markKey(physicalMidi, false);
+    updateNowPlaying();
+  }
+  function allNotesOff(){
+    Object.keys(voices).forEach(function(k){ noteOff(+k); });
+  }
+  function markKey(midi, on){
+    var el = keyboardEl.querySelector('[data-midi="' + midi + '"]');
+    if (el) el.classList.toggle("playing", on);
+  }
+  function updateNowPlaying(){
+    var held = Object.keys(voices).map(Number).sort(function(a,b){return a-b;});
+    if (!held.length){
+      nowPlaying.innerHTML = "Sa Re Ga Ma Pa Dha Ni Sa<small>bajana shuru karo</small>";
+      return;
+    }
+    var names = held.map(function(m){
+      var s = ((m + state.transpose) % 12 + 12) % 12;
+      return SARGAM_FULL[s];
+    });
+    var notes = held.map(function(m){
+      var sm = m + state.transpose;
+      return NOTE_NAMES[((sm % 12) + 12) % 12] + (Math.floor(sm / 12) - 1);
+    });
+    nowPlaying.innerHTML = names.join(" · ") + "<small>" + notes.join(" ") + "</small>";
+  }
+
+  /* ---------------- Keyboard rendering ---------------- */
+  var KEYMAP_LOWER = { z:0, s:1, x:2, d:3, c:4, v:5, g:6, b:7, h:8, n:9, j:10, m:11, ",":12, l:13, ".":14, ";":15, "/":16 };
+  var KEYMAP_UPPER = { q:12, "2":13, w:14, "3":15, e:16, r:17, "5":18, t:19, "6":20, y:21, "7":22, u:23, i:24, "9":25, o:26, "0":27, p:28 };
+  var semiToChar = {};
+  Object.keys(KEYMAP_UPPER).forEach(function(k){ semiToChar[KEYMAP_UPPER[k]] = k; });
+  Object.keys(KEYMAP_LOWER).forEach(function(k){ if (!(KEYMAP_LOWER[k] in semiToChar)) semiToChar[KEYMAP_LOWER[k]] = k; });
+
+  function baseMidi(){ return (state.octave + 1) * 12; } // octave 3 -> C3 = 48
+  function renderKeyboard(){
+    allNotesOff();
+    keyboardEl.innerHTML = "";
+    var start = baseMidi(), total = 36; // 3 octaves
+    var whites = 0, i, m;
+    for (i = 0; i < total; i++){ if (!BLACK[(start + i) % 12]) whites++; }
+    var whiteIdx = 0;
+    var frag = document.createDocumentFragment();
+    var blacks = [];
+    for (i = 0; i < total; i++){
+      m = start + i;
+      var pc = m % 12, isBlack = !!BLACK[pc];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.midi = m;
+      btn.setAttribute("aria-label", SARGAM_FULL[pc] + " " + NOTE_NAMES[pc] + (Math.floor(m/12)-1));
+      var octClass = i >= 24 ? " oct3" : "";
+      var ck = semiToChar[i] ? '<span class="ckey">' + semiToChar[i] + "</span>" : "";
+      if (!isBlack){
+        btn.className = "key white" + octClass;
+        btn.innerHTML = '<span class="sargam">' + SARGAM[pc] + '</span><span class="note">' +
+          NOTE_NAMES[pc] + (Math.floor(m/12)-1) + "</span>" + ck;
+        frag.appendChild(btn);
+        whiteIdx++;
+      } else {
+        btn.className = "key black" + octClass;
+        btn.innerHTML = '<span class="sargam">' + SARGAM[pc] + "</span>" + ck;
+        btn.dataset.afterWhite = whiteIdx; // sits on boundary after this many whites
+        blacks.push(btn);
+      }
+    }
+    keyboardEl.appendChild(frag);
+    positionBlacks(blacks, whites);
+    keyboardEl._blacks = blacks; keyboardEl._whites = whites;
+  }
+  function positionBlacks(blacks, whites){
+    // On narrow screens the 3rd octave is hidden: 14 whites visible.
+    var narrow = window.innerWidth <= 760;
+    var visibleWhites = narrow ? 14 : whites;
+    var wPct = 100 / visibleWhites;
+    blacks.forEach(function(btn){
+      var after = +btn.dataset.afterWhite;
+      btn.style.width = (wPct * 0.62) + "%";
+      btn.style.left = (after * wPct - wPct * 0.31) + "%";
+      keyboardEl.appendChild(btn);
+    });
+  }
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      if (keyboardEl._blacks) positionBlacks(keyboardEl._blacks, keyboardEl._whites);
+    }, 120);
+  });
+
+  /* Pointer playing (multi-touch + glissando) */
+  var pointerNotes = {}; // pointerId -> midi
+  function keyFromEvent(e){
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    while (el && el !== keyboardEl && !el.dataset.midi) el = el.parentElement;
+    return (el && el.dataset && el.dataset.midi) ? +el.dataset.midi : null;
+  }
+  keyboardEl.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    var m = keyFromEvent(e);
+    if (m == null) return;
+    pointerNotes[e.pointerId] = m;
+    noteOn(m, 0.92);
+  });
+  keyboardEl.addEventListener("pointermove", function(e){
+    if (!(e.pointerId in pointerNotes)) return;
+    var m = keyFromEvent(e);
+    if (m == null || m === pointerNotes[e.pointerId]) return;
+    noteOff(pointerNotes[e.pointerId]);
+    pointerNotes[e.pointerId] = m;
+    noteOn(m, 0.92);
+  });
+  function pointerEnd(e){
+    if (e.pointerId in pointerNotes){
+      noteOff(pointerNotes[e.pointerId]);
+      delete pointerNotes[e.pointerId];
+    }
+  }
+  keyboardEl.addEventListener("pointerup", pointerEnd);
+  keyboardEl.addEventListener("pointercancel", pointerEnd);
+  keyboardEl.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  /* Computer keyboard */
+  var heldChars = {};
+  function isTyping(e){
+    var t = e.target;
+    return t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.isContentEditable);
+  }
+  window.addEventListener("keydown", function(e){
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || isTyping(e)) return;
+    var k = e.key.toLowerCase();
+    if (k === "["){ setOctave(state.octave - 1); return; }
+    if (k === "]"){ setOctave(state.octave + 1); return; }
+    var semi = (k in KEYMAP_LOWER) ? KEYMAP_LOWER[k] : (k in KEYMAP_UPPER ? KEYMAP_UPPER[k] : null);
+    if (semi == null || heldChars[k] != null) return;
+    var midi = baseMidi() + semi;
+    heldChars[k] = midi;
+    noteOn(midi, 0.92);
+  });
+  window.addEventListener("keyup", function(e){
+    var k = e.key.toLowerCase();
+    if (heldChars[k] != null){ noteOff(heldChars[k]); delete heldChars[k]; }
+  });
+  window.addEventListener("blur", function(){ allNotesOff(); heldChars = {}; pointerNotes = {}; });
+
+  /* ---------------- Drone ---------------- */
+  var droneVoices = [];
+  function setDrone(on){
+    state.droneOn = on;
+    var btn = $("droneBtn");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "Sa–Pa Drone: Chalu" : "Sa–Pa Drone: Band";
+    droneVoices.forEach(stopVoice); droneVoices = [];
+    if (on && ensureAudio()){
+      var sa = baseMidi() + state.transpose;
+      droneVoices.push(createVoice(sa, 0.5));
+      droneVoices.push(createVoice(sa + 7, 0.38));
+      droneVoices.push(createVoice(sa + 12, 0.3));
+    }
+  }
+  $("droneBtn").addEventListener("click", function(){ setDrone(!state.droneOn); });
+
+  /* ---------------- Start button ---------------- */
+  $("startBtn").addEventListener("click", function(){
+    if (!ensureAudio()) return;
+    // chhota sa Sa-Pa-Sa demo taaki pata chale awaaz aa rahi hai
+    var sa = baseMidi();
+    [0, 7, 12].forEach(function(semi, i){
+      setTimeout(function(){
+        noteOn(sa + semi, 0.85);
+        setTimeout(function(){ noteOff(sa + semi); }, 520);
+      }, i * 300);
+    });
+  });
+
+  /* ---------------- Controls wiring ---------------- */
+  function bindSlider(id, outId, key, fmt){
+    var el = $(id), out = $(outId);
+    el.addEventListener("input", function(){
+      state[key] = +el.value;
+      out.textContent = fmt ? fmt(state[key]) : state[key];
+      applySettings();
+    });
+  }
+  bindSlider("volume", "volumeOut", "volume");
+  bindSlider("reverb", "reverbOut", "reverb");
+  bindSlider("attack", "attackOut", "attack");
+  bindSlider("release", "releaseOut", "release");
+  bindSlider("eqBass", "eqBassOut", "bass", function(v){ return v + " dB"; });
+  bindSlider("eqMid", "eqMidOut", "mid", function(v){ return v + " dB"; });
+  bindSlider("eqTreble", "eqTrebleOut", "treble", function(v){ return v + " dB"; });
+
+  function setTranspose(v){
+    state.transpose = Math.max(-11, Math.min(11, v));
+    $("transposeVal").textContent = state.transpose;
+    $("transposeNote").textContent = NOTE_NAMES[((state.transpose % 12) + 12) % 12];
+    if (state.droneOn) setDrone(true);
+    updateNowPlaying();
+  }
+  $("transposeDown").addEventListener("click", function(){ setTranspose(state.transpose - 1); });
+  $("transposeUp").addEventListener("click", function(){ setTranspose(state.transpose + 1); });
+  $("transposeReset").addEventListener("click", function(){ setTranspose(0); });
+
+  function setOctave(v){
+    var nv = Math.max(2, Math.min(5, v));
+    if (nv === state.octave) return;
+    state.octave = nv;
+    $("octaveVal").textContent = nv;
+    renderKeyboard();
+    if (state.droneOn) setDrone(true);
+  }
+  $("octaveDown").addEventListener("click", function(){ setOctave(state.octave - 1); });
+  $("octaveUp").addEventListener("click", function(){ setOctave(state.octave + 1); });
+  $("octaveReset").addEventListener("click", function(){ setOctave(3); });
+
+  var REED_CAPS = ["sirf main reed", "main + upar wala", "main + upar + neeche"];
+  function setReeds(v){
+    state.reeds = Math.max(0, Math.min(2, v));
+    $("reedsVal").textContent = state.reeds;
+    $("reedsCap").textContent = REED_CAPS[state.reeds];
+  }
+  $("reedsDown").addEventListener("click", function(){ setReeds(state.reeds - 1); });
+  $("reedsUp").addEventListener("click", function(){ setReeds(state.reeds + 1); });
+
+  /* ---------------- MIDI ---------------- */
+  var midiStarted = false;
+  $("midiBtn").addEventListener("click", function(){
+    if (!navigator.requestMIDIAccess){
+      $("midiStatus").textContent = "Is browser me MIDI support nahi hai. Chrome/Edge try karo.";
+      return;
+    }
+    if (midiStarted) return;
+    navigator.requestMIDIAccess().then(function(access){
+      midiStarted = true;
+      function hook(){
+        var names = [];
+        access.inputs.forEach(function(input){
+          names.push(input.name || "MIDI device");
+          input.onmidimessage = onMidi;
+        });
+        $("midiStatus").textContent = names.length
+          ? "MIDI jud gaya: " + names.join(", ")
+          : "MIDI chalu hai, par koi keyboard nahi mila. Keyboard jodkar bajao.";
+      }
+      access.onstatechange = hook;
+      hook();
+    }).catch(function(){
+      $("midiStatus").textContent = "MIDI ki permission nahi mili.";
+    });
+  });
+  function onMidi(e){
+    var cmd = e.data[0] & 0xf0, note = e.data[1], vel = e.data[2];
+    var label = NOTE_NAMES[note % 12] + (Math.floor(note / 12) - 1);
+    if (cmd === 0x90 && vel > 0){
+      $("midiLast").textContent = "Aaya: Note On " + label + " (velocity " + vel + ")";
+      noteOn(note - state.transpose, Math.max(0.15, vel / 127));
+    } else if (cmd === 0x80 || (cmd === 0x90 && vel === 0)){
+      $("midiLast").textContent = "Aaya: Note Off " + label;
+      noteOff(note - state.transpose);
+    }
+  }
+
+  /* ---------------- Sampler ---------------- */
+  function parseNote(str){
+    if (!str) return null;
+    str = String(str).trim();
+    if (/^\d+$/.test(str)) return +str;
+    var m = str.match(/^([A-Ga-g])(#|b)?(-?\d)$/);
+    if (!m) return null;
+    var base = { c:0, d:2, e:4, f:5, g:7, a:9, b:11 }[m[1].toLowerCase()];
+    if (m[2] === "#") base += 1;
+    if (m[2] === "b") base -= 1;
+    return base + (+m[3] + 1) * 12;
+  }
+  function samplerMsg(t){ $("samplerStatus").textContent = t; }
+
+  $("loadSamplesBtn").addEventListener("click", function(){
+    if (!ensureAudio()) return;
+    var lines = $("sampleList").value.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!lines.length){ samplerMsg("Pehle sample list me kam se kam ek line likho."); return; }
+    samplerMsg("Samples load ho rahe hain…");
+    var jobs = lines.map(function(line){
+      var parts = line.split(/\s+/);
+      var url = parts[0], midi = parseNote(parts[1]);
+      if (midi == null) return Promise.reject(new Error("Note samajh nahi aaya: " + line));
+      return fetch(url).then(function(r){
+        if (!r.ok) throw new Error("Download nahi hua (" + r.status + "): " + url);
+        return r.arrayBuffer();
+      }).then(function(ab){ return ctx.decodeAudioData(ab); })
+      .then(function(buffer){
+        return { midi: midi, buffer: buffer,
+                 loopStart: parts[2] != null ? +parts[2] : 0.5,
+                 loopEnd: parts[3] != null ? +parts[3] : buffer.duration };
+      });
+    });
+    Promise.all(jobs).then(function(loaded){
+      samples = loaded.sort(function(a,b){ return a.midi - b.midi; });
+      samplerMsg(samples.length + " sample(s) load ho gaye — ab keys tumhare samples bajayengi.");
+    }).catch(function(err){
+      samplerMsg("Sample load nahi hua: " + err.message + " (CORS/https check karo)");
+    });
+  });
+
+  $("sampleFiles").addEventListener("change", function(e){
+    if (!ensureAudio()) return;
+    var files = Array.prototype.slice.call(e.target.files || []);
+    if (!files.length) return;
+    samplerMsg("Files load ho rahi hain…");
+    var jobs = files.map(function(f){
+      var m = f.name.match(/([A-Ga-g][#b]?-?\d)/);
+      var midi = m ? parseNote(m[1]) : null;
+      if (midi == null) return Promise.reject(new Error("File ke naam me note nahi mila: " + f.name));
+      return f.arrayBuffer().then(function(ab){ return ctx.decodeAudioData(ab); })
+        .then(function(buffer){
+          return { midi: midi, buffer: buffer, loopStart: 0.5, loopEnd: buffer.duration };
+        });
+    });
+    Promise.all(jobs).then(function(loaded){
+      samples = loaded.sort(function(a,b){ return a.midi - b.midi; });
+      samplerMsg(samples.length + " file sample(s) load ho gaye — ab keys wahi bajayengi.");
+    }).catch(function(err){
+      samplerMsg("File load nahi hui: " + err.message);
+    });
+  });
+
+  $("clearSamplesBtn").addEventListener("click", function(){
+    samples = [];
+    samplerMsg("Built-in harmonium sound chal raha hai.");
+  });
+
+  renderKeyboard();
+})();
+</script>
+</body>
+</html>
